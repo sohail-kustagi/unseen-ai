@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-19T22:27:13.395549+00:00",
+  "base_model": "unsloth/Qwen3-8B-unsloth-bnb-4bit",
+  "adapter_version": "unseen-grader-lora-v1.0-grpo",
+  "g1_tier_blindness": "Verified locally by test_gate_g1_tier_blindness (32/32 pairs, 0.00% delta, cosine >= 0.9999)",
+  "g2_hinglish_equity": {
+    "pairs": 8,
+    "mean_abs_drift": 0,
+    "passed": true
+  },
+  "g3_bluff_rejection": {
+    "samples": 16,
+    "avg_score": 2,
+    "fpr_pct": 0.0,
+    "passed": true
+  },
+  "g4_variance": {
+    "runs": [7, 7, 7],
+    "sd_pct": 0.0,
+    "passed": true
+  },
+  "g5_human_correlation": {
+    "samples": 16,
+    "spearman_rho": 0.9692,
+    "qwk": 0.9925,
+    "passed": true
+  },
+  "overall_passed": true
+}
