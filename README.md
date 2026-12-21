@@ -7,13 +7,15 @@ Companion Go Core Hiring Service: **[`sohail-kustagi/unseen-backend`](https://gi
 
 ## Multi-LoRA Architecture (Single Frozen Backbone + 3 Task Adapters)
 
-Instead of hosting three separate 8B models, **one frozen `Qwen/Qwen3-8B`** backbone is served via **vLLM + `xgrammar` strict JSON decoding** with three lightweight LoRA adapters hot-swapped per request:
+Instead of hosting three separate 8B models, **one frozen `Qwen/Qwen3-8B`** backbone is served via **vLLM + `xgrammar` strict JSON decoding** with three lightweight LoRA adapters hot-swapped per request.
 
-| Adapter | Training Regime | Responsibility |
-| :--- | :--- | :--- |
-| **`interviewer-lora`** | Unsloth 4-bit QLoRA SFT (`r=16, α=32`) | 5–8 turn adaptive technical probes & buzzword deflation |
-| **`grader-lora`** | Stage 1 SFT (`r=32, α=64, rsLoRA`) + **Stage 2 GRPO** | Strict 4-dimension rubric grading (0–3), verbatim citations, Hinglish parity |
-| **`coach-lora`** | Unsloth 4-bit QLoRA SFT (`r=16, α=32`) | Rejection-risk explanations, 7-day practice plan & JD mock drills |
+**Public Hugging Face Collection:** **[Unseen Talent Multi-LoRA Suite (Qwen3-8B)](https://huggingface.co/collections/sohail-kustagi/unseen-talent-multi-lora-suite-qwen3-8b-6b297fb0abb22c91a83ba8bf)**
+
+| Adapter | Hugging Face Weights | Training Regime | Responsibility |
+| :--- | :--- | :--- | :--- |
+| **`interviewer-lora`** | [`sohail-kustagi/Qwen3-8B-unseen-interviewer-lora`](https://huggingface.co/sohail-kustagi/Qwen3-8B-unseen-interviewer-lora) | Unsloth 4-bit QLoRA SFT (`r=16, α=32`) | 5–8 turn adaptive technical probes & buzzword deflation |
+| **`grader-lora`** | [`sohail-kustagi/Qwen3-8B-unseen-grader-lora`](https://huggingface.co/sohail-kustagi/Qwen3-8B-unseen-grader-lora) | Stage 1 SFT (`r=32, α=64, rsLoRA`) + **Stage 2 GRPO** | Strict 4-dimension rubric grading (0–3), verbatim citations, Hinglish parity |
+| **`coach-lora`** | [`sohail-kustagi/Qwen3-8B-unseen-coach-lora`](https://huggingface.co/sohail-kustagi/Qwen3-8B-unseen-coach-lora) | Unsloth 4-bit QLoRA SFT (`r=16, α=32`) | Rejection-risk explanations, 7-day practice plan & JD mock drills |
 
 ---
 
